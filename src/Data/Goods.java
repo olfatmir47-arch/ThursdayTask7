@@ -15,7 +15,7 @@ public class Goods {
 
 
     public Goods(long id, String name, int priceDate, double price, boolean isBudgetBrand, double quantity,
-                 String unit, boolean isWeighted, boolean isBio, boolean isAvailable){
+                 String unit, boolean isWeighted, boolean isBio, boolean isAvailable) {
         this.id = id;
         this.name = name;
         this.priceDate = priceDate;
@@ -69,12 +69,16 @@ public class Goods {
         return isAvailable;
     }
 
-    public double getTotalPrice(){
-        double totalPrice;
-        totalPrice = price*quantity;
-        return totalPrice;
+    public double getTotalPrice() {
+        if (isWeighted) {
+            return price;
+        } else {
+            return price * quantity;
+        }
     }
-    public String toString(){
-        return "vare: " + name + " , pris: " + price + "kr , " +" mængde: " + quantity + " " + unit;
+
+    public String toString() {
+        return "vare: " + name + " , pris: " + price + "kr , " + " mængde: " + quantity + " " + unit + " total pris: " + getTotalPrice();
     }
+
 }

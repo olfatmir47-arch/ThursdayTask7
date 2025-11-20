@@ -2,6 +2,7 @@ import Data.Goods;
 
 import java.util.*;
 import Data.Goods;
+import Data.GoodsLoader;
 
 import java.util.*;
 
@@ -39,7 +40,7 @@ public class Robot {
             int antalVarer = random.nextInt(min, max);
             for (int i = 0; i < antalVarer; i++) {
                 // find et tilfældigt styktal - med % sandsynlighed for at der kun er 1
-                int styk = (random.nextInt(100) > sandsynlighedForKun1Vare) ? random.nextInt(2, maxStyk) : 1;
+                int styk = (random.nextInt(100) > sandsynlighedForKun1Vare) ? random.nextInt(2, maxStyk) : 3;
 
                 // find en tilfældig vare i samlingen af alleVarer
                 Goods vare = alleVarer.stream().skip(random.nextInt(alleVarer.size())).findFirst().get();
@@ -56,6 +57,24 @@ public class Robot {
             // og returner den fyldte kurv
             return kurv;
         }
+
+        public void createBasket(){
+            GoodsLoader loader = new GoodsLoader();
+            List<Goods>varer = loader.loadFromFile("src/GoodsFiles/Varer.csv");
+            List<Goods>tilbudsVarer = loader.loadFromFile("src/GoodsFiles/Tilbudsvarer.csv");
+
+            Robot robot = new Robot();
+            List<Goods> kurv = robot.fyldIKurv(varer);
+            System.out.println("kurv med varer: ");
+            for(int i =0; i < kurv.size(); i++ ){
+                Goods vare = kurv.get(i);
+
+
+                System.out.println((i + 1) + " "+ vare);
+            }
+        }
+
+
 
     }
 
