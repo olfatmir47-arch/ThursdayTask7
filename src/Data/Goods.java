@@ -1,18 +1,20 @@
+package Data;
+
 public class Goods {
 
-    private int id;
+    private long id;
     private String name;
     private int priceDate;
     private double price;
     private boolean isBudgetBrand;
-    private int quantity;
+    private double quantity;
     private String unit;
     private boolean isWeighted;
     private boolean isBio;
     private boolean isAvailable;
 
 
-    public Goods(int id, String name, int priceDate, double price, boolean isBudgetBrand, int quantity,
+    public Goods(long id, String name, int priceDate, double price, boolean isBudgetBrand, double quantity,
                  String unit, boolean isWeighted, boolean isBio, boolean isAvailable){
         this.id = id;
         this.name = name;
@@ -27,7 +29,7 @@ public class Goods {
 
     }
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
@@ -47,7 +49,7 @@ public class Goods {
         return isBudgetBrand;
     }
 
-    public int getQuantity() {
+    public double getQuantity() {
         return quantity;
     }
 
@@ -71,5 +73,8 @@ public class Goods {
         double totalPrice;
         totalPrice = price*quantity;
         return totalPrice;
+    }
+    public String toString(){
+        return "vare: " + name + " , pris: " + price + "kr , " +" mængde: " + quantity + " " + unit;
     }
 }
